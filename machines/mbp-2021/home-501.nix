@@ -14,6 +14,7 @@ in
   imports = [
     ./orbstack-shell.nix
     ./gnupg-agent.nix
+    ./backup-service.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
