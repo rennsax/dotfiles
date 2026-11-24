@@ -6,10 +6,10 @@
 }:
 let
   cfg = config.myModules.emacs;
-  # Use a editor wrapper script, instead of simple "emacs -Q -nw", so some
-  # programs like crontab(1) can find the file.
+  # Use a editor wrapper script, instead of a simple line of command "emacs
+  # -nw", so some old programs like crontab(1) can find the editor program.
   editorWrapper = pkgs.writeShellScript "editor-wrapper" ''
-    emacs -nw "$@"
+    emacsclient "$@" || emacs -nw "$@"
   '';
 in
 with lib;
