@@ -119,8 +119,8 @@
     dscl . -create '/Users/${myVars.me.username}' UserShell ${lib.escapeShellArg ("/run/current-system/sw${pkgs.zsh.shellPath}")}
   '';
 
-  # Do not setup GNU Bash in system-width.
-  programs.bash.enable = false;
+  # Enable Newer GNU Bash for tools like pi-agent.
+  programs.bash.enable = true;
 
   # Used for backwards compatibility, please read the changelog before changing.
   # $ darwin-rebuild changelog
