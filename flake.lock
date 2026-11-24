@@ -131,26 +131,6 @@
         "type": "github"
       }
     },
-    "nur-rennsax": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1755601073,
-        "narHash": "sha256-mrHx6Wc+igR/ClZrDW/F7pB+Umkc5WesIgC6uZnn22U=",
-        "owner": "rennsax",
-        "repo": "nur-packages",
-        "rev": "4e5f99904622bb6a9b2ced867fdd622fdf7bc3cb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rennsax",
-        "repo": "nur-packages",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -158,8 +138,7 @@
         "nix-darwin": "nix-darwin",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs",
-        "nur-rennsax": "nur-rennsax"
+        "nixpkgs": "nixpkgs"
       }
     },
     "systems": {

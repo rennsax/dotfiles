@@ -16,11 +16,6 @@
 
     flake-utils.url = "github:numtide/flake-utils";
 
-    nur-rennsax = {
-      url = "github:rennsax/nur-packages";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";

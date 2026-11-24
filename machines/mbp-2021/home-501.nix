@@ -4,7 +4,6 @@
   pkgs,
   lib,
   myVars,
-  nur-rennsax-pkgs,
   ...
 }:
 let
@@ -122,7 +121,7 @@ in
 
       gnupg
 
-      nur-rennsax-pkgs.osx-org-protocol-client
+      osx-org-protocol-client
     ]
     ++ fontPackages;
 

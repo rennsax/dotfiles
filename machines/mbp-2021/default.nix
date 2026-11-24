@@ -3,7 +3,6 @@
   nixpkgs,
   nix-darwin,
   home-manager,
-  nur-rennsax,
   nixpkgsOverlaysModule,
   nixFlakeRegistryModule,
   darwinModule,
@@ -40,7 +39,6 @@ in
     ];
 
     extraSpecialArgs = {
-      nur-rennsax-pkgs = nur-rennsax.packages.${system};
       inherit myVars;
     };
   };

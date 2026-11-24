@@ -1,20 +1,13 @@
 # Per-machine declaration.
 {
   nixpkgs,
-  nix-darwin,
-  home-manager,
-  nur-rennsax,
-  nix-vscode-extensions,
-  nixos-wsl,
   ...
 }@inputs:
 let
   lib = nixpkgs.lib;
 
   nixpkgsOverlaysModule = {
-    nixpkgs.overlays = import ../overlays {
-      inherit nix-vscode-extensions;
-    };
+    nixpkgs.overlays = import ../overlays inputs;
   };
 
   # https://github.com/NixOS/nix/issues/7026
@@ -29,20 +22,16 @@ let
   myModules = import ../modules { };
   myVars = import ../vars { inherit lib; };
 
-  callMachine = nixpkgs.lib.callPackageWith {
-    inherit
-      nixpkgs
-      nix-darwin
-      home-manager
-      nur-rennsax
-      nixos-wsl
-      ;
-    inherit nixpkgsOverlaysModule nixFlakeRegistryModule;
-    darwinModule = myModules.darwin;
-    homeManagerModule = myModules.home;
+  callMachine = nixpkgs.lib.callPackageWith (
+    inputs # all flake inputs are passthrough
+    // {
+      inherit nixpkgsOverlaysModule nixFlakeRegistryModule;
+      darwinModule = myModules.darwin;
+      homeManagerModule = myModules.home;
 
-    inherit myVars;
-  };
+      inherit myVars;
+    }
+  );
 
   normalizeMachineOutputsFor =
     with lib;

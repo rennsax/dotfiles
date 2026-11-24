@@ -8,6 +8,7 @@
     gnu-coding-standards = prev.callPackage ./gnu-coding-standards.nix { };
     macos-trash = prev.callPackage ./macos-trash.nix { };
     hammerspoon-macos = prev.callPackage ./hammerspoon.nix { };
+    osx-org-protocol-client = prev.callPackage ./pkgs/osx-org-protocol-client { };
   })
   nix-vscode-extensions.overlays.default
 ]
