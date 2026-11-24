@@ -75,6 +75,7 @@ in
   environment.systemPackages = with pkgs; [
     git
     gnumake
+    ffmpeg
   ];
 
   programs.zsh = {
