@@ -1,5 +1,6 @@
 {
   nix-vscode-extensions,
+  pi-agent,
   ...
 }:
 [
@@ -11,4 +12,5 @@
     osx-org-protocol-client = prev.callPackage ./pkgs/osx-org-protocol-client { };
   })
   nix-vscode-extensions.overlays.default
+  pi-agent.overlays.default
 ]

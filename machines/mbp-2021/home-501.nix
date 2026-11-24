@@ -101,6 +101,7 @@ in
       # Programming
       shellcheck
       nixfmt
+      pi
 
       (python3.withPackages (
         ps: with ps; [
